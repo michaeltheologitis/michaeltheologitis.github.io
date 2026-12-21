@@ -64,17 +64,17 @@ latest_posts:
       margin-top: auto;
       margin-bottom: 0.6rem;
     }
-    /* keep the old gap above "news" (the photo's figure margin no longer adds to it) */
+    /* keep the old gap above "selected publications" (the photo's figure margin no longer adds to it) */
     article > .clearfix + h2 {
       margin-top: 3rem;
     }
   }
-  /* a bit more room above "news" and "selected publications" */
+  /* a bit more room above "selected publications" and "news" */
   article > h2 {
     margin-top: 2rem;
   }
-  /* same gap between the news and "selected publications" as above "news" */
-  article > .news + h2 {
+  /* same gap between "selected publications" and "news" as above "selected publications" */
+  article > .publications + h2 {
     margin-top: 3rem;
   }
   /* small "* denotes equal contribution" note right under "selected publications" */
@@ -86,6 +86,11 @@ latest_posts:
   /* the note's margin above is enough; on the grid layout the two margins would add up */
   article > .publications {
     margin-top: 0;
+  }
+  /* drop the trailing bottom margin on the last publication card so it doesn't add to the gap above "news" */
+  article > .publications ol.bibliography,
+  article > .publications ol.bibliography li:last-child {
+    margin-bottom: 0;
   }
   /* social icons under the bio */
   .bio-socials {
