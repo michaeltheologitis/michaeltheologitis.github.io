@@ -26,10 +26,14 @@
   }
   /* al-folio hides closed abstracts behind a dashed border in the page color, which shows up on the card */
   .publications ol.bibliography li div.abstract.hidden {
+    border-width: 0;
     border-color: transparent;
+    margin-top: 0;
   }
   .publications ol.bibliography li div.abstract.hidden.open {
+    border-width: 1px;
     border-color: var(--global-text-color);
+    margin-top: 0.5rem;
   }
   .publications ol.bibliography li .abbr figure {
     margin-bottom: 0;
@@ -39,7 +43,7 @@
   }
   .publications .venue {
     display: inline-block;
-    margin: 0.35rem 0 0.1rem;
+    margin: 0 0 0.35rem;
     padding: 0.05rem 0.65rem;
     border-radius: 999px;
     font-size: 0.8rem;
@@ -50,19 +54,55 @@
     background-color: var(--venue-preprint-bg);
     color: var(--venue-preprint-color);
   }
+  .publications ol.bibliography li .links {
+    margin-top: 0.25rem;
+  }
+  .publications ol.bibliography li .links a.btn .fa-x-twitter {
+    font-size: 1.15em;
+    line-height: 1;
+    vertical-align: -0.05em;
+  }
+  /* single-column flow on phones; 2-column grid on desktop where the thumbnail spans only the header + links
+     rows so opening an abstract below leaves the thumbnail in place instead of recentering it */
+  .publications ol.bibliography li .paper-entry {
+    display: block;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .publications ol.bibliography li .paper-entry > .abbr {
+    padding: 0;
+    max-width: none;
+    width: auto;
+  }
   /* keep paper thumbnails mini on phones (al-folio stretches them to full width) */
   @media (max-width: 575.98px) {
     .publications .preview {
       max-width: 45%;
     }
   }
-  /* thumbnail centered between the top and bottom of the card */
   @media (min-width: 576px) {
-    .publications ol.bibliography li .row {
-      align-items: center;
+    .publications ol.bibliography li .paper-entry.has-thumbnail {
+      display: grid;
+      grid-template-columns: minmax(76px, 14.5%) minmax(0, 1fr);
+      column-gap: 1.75rem;
     }
-    .publications ol.bibliography li .abbr {
+    .publications ol.bibliography li .paper-entry.has-thumbnail > .abbr {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      align-self: center;
       margin-bottom: 0;
+    }
+    .publications ol.bibliography li .paper-entry.has-thumbnail > .paper-meta {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .publications ol.bibliography li .paper-entry.has-thumbnail > .links {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .publications ol.bibliography li .paper-entry.has-thumbnail > .badges,
+    .publications ol.bibliography li .paper-entry.has-thumbnail > .hidden {
+      grid-column: 2;
     }
   }
 </style>
