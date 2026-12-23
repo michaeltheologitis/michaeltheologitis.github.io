@@ -3,8 +3,9 @@
 {%- comment -%}
   Local copy of al_folio_core 1.0.15's _layouts/bib.liquid. Changes: the abstract button says
   "Abstract" instead of "Abs", the text column fills the rest of the paper card, the short venue pill
-  (from _includes/hook/bib.liquid) sits above the title, the X button uses the X icon, and the
-  thumbnail spans only the header + links rows so opening an abstract below doesn't shift the image.
+  (from _includes/hook/bib.liquid) sits above the title, the X button uses the X icon, the Website
+  button sits before Code and supports custom labels via `website_name`, and the thumbnail spans only
+  the header + links rows so opening an abstract below doesn't shift the image.
 {%- endcomment -%}
 <div id="{{ entry.key }}" class="row paper-entry{% if site.enable_publication_thumbnails %} has-thumbnail{% endif %}">
   {% if site.enable_publication_thumbnails %}
@@ -266,6 +267,11 @@
     {% if entry.blog %}
       <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button">Blog</a>
     {% endif %}
+    {% if entry.website %}
+      <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">
+        {%- if entry.website_name %}{{ entry.website_name }}{% else %}Website{% endif -%}
+      </a>
+    {% endif %}
     {% if entry.code %}
       <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
     {% endif %}
@@ -282,9 +288,6 @@
       {% else %}
         <a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Slides</a>
       {% endif %}
-    {% endif %}
-    {% if entry.website %}
-      <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
     {% endif %}
   </div>
     {% if site.enable_publication_badges %}
