@@ -4,8 +4,7 @@
 @charset "utf-8";
 
 // Local copy of al_folio_core 1.0.15's assets/css/main.scss.
-// Customization: replaces al-folio's default purple/cyan theme accent with Slate Blue to match
-// the conference venue pills in _includes/publication_styles.liquid.
+// Customization: replaces al-folio's default purple/cyan theme accent with Electric Blue.
 
 /* Built-in Sass modules you’ll likely use across partials */
 @use "sass:math";
@@ -36,14 +35,14 @@
 @use "teachings";
 @use "typograms";
 
-/* Slate Blue accent (matches the venue pills) */
+/* Electric Blue accent */
 :root {
-  --global-theme-color: #2f5f9e;
-  --global-hover-color: #22487a;
-  --global-code-bg-color: rgba(47, 95, 158, 0.06);
+  --global-theme-color: #2563eb;
+  --global-hover-color: #1d4ed8;
+  --global-code-bg-color: rgba(37, 99, 235, 0.06);
 }
 
 html[data-theme="dark"] {
-  --global-theme-color: #7cb0f9;
-  --global-hover-color: #a8c8ff;
+  --global-theme-color: #6ea2ff;
+  --global-hover-color: #9bbeff;
 }
