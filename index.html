@@ -94,10 +94,10 @@
   }
   /* scrollable news inside a faint rounded border, so it reads as one box while scrolling */
   :root {
-    --news-border-color: rgba(45, 38, 28, 0.09);
+    --news-border-color: rgba(0, 0, 0, 0.06);
   }
   html[data-theme="dark"] {
-    --news-border-color: rgba(255, 248, 238, 0.09);
+    --news-border-color: rgba(255, 255, 255, 0.08);
   }
   .news {
     border: 1px solid var(--news-border-color);
@@ -138,28 +138,21 @@
   });
 </script> <p>Hi! 👋</p> <p>I’m a PhD student in Computer Science &amp; Engineering at the <a href="https://www.cs.washington.edu/" rel="external nofollow noopener" target="_blank">University of Washington</a>, co-advised by <a href="https://homes.cs.washington.edu/~yuliats/" rel="external nofollow noopener" target="_blank">Yulia Tsvetkov</a> and <a href="https://homes.cs.washington.edu/~suciu/" rel="external nofollow noopener" target="_blank">Dan Suciu</a>.</p> <p>My research interests center around enabling models to manage, organize, and reuse their accumulating context in long-horizon, data-intensive tasks—from context engineering and memory to harnesses, meta-harnesses, and ultimately, self-improvement.</p> <p>More broadly, I care about making it possible for people like journalists, lawyers, and scientists to ask complex questions over large collections of structured and unstructured data, while ensuring that the answers are inspectable, trustworthy, and transparent. I want to make this happen with smaller models that people can run and control locally.</p> <p>Feel free to reach out at <a href="mailto:%6D%74%68%65@%63%73.%77%61%73%68%69%6E%67%74%6F%6E.%65%64%75">mthe [at] cs.washington.edu</a> if you are interested in my work!</p> <div class="bio-socials"> <a href="https://scholar.google.com/citations?user=zXsulEcAAAAJ" title="Scholar userid" rel="external nofollow noopener" target="_blank"><i class="ai ai-google-scholar"></i></a> <a href="https://twitter.com/michaelthe" title="X username" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-x-twitter"></i></a> <a href="https://github.com/michaeltheologitis" title="Github username" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-github"></i></a> <a href="https://www.linkedin.com/in/mtheologitis" title="Linkedin username" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-linkedin"></i></a> </div> </div> <h2> <a href="/publications/" style="color: inherit">selected publications</a> </h2> <style>
   :root {
-    --paper-card-bg: #f2efe9;
-    --paper-card-border: rgba(45, 38, 28, 0.07);
-    --paper-btn-border: rgba(28, 25, 23, 0.24);
-    --paper-accent-soft: rgba(158, 71, 42, 0.08);
-    --venue-bg: #efe3db;
-    --venue-color: #843a20;
-    --venue-preprint-bg: rgba(98, 91, 83, 0.11);
-    --venue-preprint-color: #5a534b;
+    --paper-card-bg: #f6f7f9;
+    --venue-bg: #e6effa;
+    --venue-color: #2f5f9e;
+    --venue-preprint-bg: rgba(96, 107, 112, 0.11);
+    --venue-preprint-color: #606b70;
   }
   html[data-theme="dark"] {
-    --paper-card-bg: #24211e;
-    --paper-card-border: rgba(255, 248, 238, 0.08);
-    --paper-btn-border: rgba(234, 228, 220, 0.24);
-    --paper-accent-soft: rgba(223, 134, 100, 0.12);
-    --venue-bg: rgba(223, 134, 100, 0.16);
-    --venue-color: #f0a88b;
-    --venue-preprint-bg: rgba(255, 248, 238, 0.08);
-    --venue-preprint-color: #b2aaa0;
+    --paper-card-bg: rgba(255, 255, 255, 0.04);
+    --venue-bg: rgba(110, 165, 255, 0.16);
+    --venue-color: #a8c8ff;
+    --venue-preprint-bg: rgba(255, 255, 255, 0.08);
+    --venue-preprint-color: #a6b0b4;
   }
   .publications ol.bibliography li {
     background-color: var(--paper-card-bg);
-    border: 1px solid var(--paper-card-border);
     border-radius: 0.75rem;
     padding: 1rem 1.25rem;
     margin-bottom: 1rem;
@@ -172,26 +165,14 @@
   }
   .publications ol.bibliography li div.abstract.hidden.open {
     border-width: 1px;
-    border-color: var(--global-divider-color);
+    border-color: var(--global-text-color);
     margin-top: 0.5rem;
   }
   .publications ol.bibliography li .abbr figure {
     margin-bottom: 0;
   }
-  /* Blend white-background diagrams seamlessly onto the warm paper card; stay opaque when zoomed or in dark mode */
   .publications ol.bibliography li .preview {
     display: block;
-    mix-blend-mode: multiply;
-    box-shadow: none;
-  }
-  .publications ol.bibliography li .preview.medium-zoom-image--opened {
-    mix-blend-mode: normal;
-    background-color: var(--global-bg-color);
-    box-shadow: 0 12px 36px rgba(28, 25, 23, 0.18);
-  }
-  html[data-theme="dark"] .publications ol.bibliography li .preview {
-    mix-blend-mode: normal;
-    filter: brightness(0.92) contrast(0.96);
   }
   .publications .venue {
     display: inline-block;
@@ -208,15 +189,6 @@
   }
   .publications ol.bibliography li .links {
     margin-top: 0.25rem;
-  }
-  .publications ol.bibliography li .links a.btn {
-    border-color: var(--paper-btn-border);
-    border-radius: 0.3rem;
-  }
-  .publications ol.bibliography li .links a.btn:hover {
-    border-color: var(--global-theme-color);
-    color: var(--global-theme-color);
-    background-color: var(--paper-accent-soft);
   }
   .publications ol.bibliography li .links a.btn .fa-x-twitter {
     font-size: 1.15em;
