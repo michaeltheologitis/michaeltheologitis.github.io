@@ -112,10 +112,10 @@ latest_posts:
   }
   /* scrollable news inside a faint rounded border, so it reads as one box while scrolling */
   :root {
-    --news-border-color: rgba(0, 0, 0, 0.06);
+    --news-border-color: rgba(45, 38, 28, 0.09);
   }
   html[data-theme="dark"] {
-    --news-border-color: rgba(255, 255, 255, 0.08);
+    --news-border-color: rgba(255, 248, 238, 0.09);
   }
   .news {
     border: 1px solid var(--news-border-color);
